@@ -932,11 +932,18 @@ export function startValley(mount, opts = {}) {
     sizePost();
   };
   addEventListener('resize', resize);
+  let disposed = false;
+  const onVisibility = () => {
+    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+    else if (!disposed && !raf) { clock.getDelta(); raf = requestAnimationFrame(animate); }
+  };
+  document.addEventListener('visibilitychange', onVisibility);
 
   const camTarget = new THREE.Vector3(), camPos = new THREE.Vector3(PATH(spawnZ), 6, spawnZ + 9);
   const lookAhead = new THREE.Vector3();
 
   function animate() {
+    if (document.hidden || disposed) { raf = 0; return; }
     raf = requestAnimationFrame(animate);
     const dt = Math.min(clock.getDelta(), 0.04);
     timeU.value += dt;
@@ -1033,7 +1040,8 @@ export function startValley(mount, opts = {}) {
 
   return {
     dispose() {
-      cancelAnimationFrame(raf);
+      disposed = true; cancelAnimationFrame(raf);
+      document.removeEventListener('visibilitychange', onVisibility);
       removeEventListener('resize', resize);
       removeEventListener('keydown', kd); removeEventListener('keyup', ku);
       mount.removeEventListener('pointerdown', pd);
