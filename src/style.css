@@ -7,6 +7,7 @@ html,body,#root{margin:0;width:100%;height:100%;overflow:hidden;background:#141b
 .viewport>canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 
 .vhud{position:absolute;inset:0;pointer-events:none;z-index:2;color:#f7ead4}
+.vhud::after{content:'';position:absolute;left:0;right:0;bottom:0;height:54%;background:linear-gradient(180deg,rgba(8,16,8,0) 0%,rgba(8,16,8,.275) 55%,rgba(8,16,8,.44) 100%);pointer-events:none}
 .vhud::before{content:'';position:absolute;left:0;top:0;width:min(76%,360px);height:230px;background:radial-gradient(120% 120% at 0% 0%,rgba(8,16,8,.82) 0%,rgba(8,16,8,.56) 45%,rgba(8,16,8,0) 78%);pointer-events:none}
 .vbrand{position:absolute;left:20px;top:18px;text-shadow:0 2px 14px rgba(10,20,10,.7)}
 .vbrand b{display:block;font:600 15px/1.1 ui-sans-serif,system-ui;letter-spacing:.2em}
