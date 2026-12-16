@@ -741,7 +741,8 @@ export function startValley(mount, opts = {}) {
   const stam = mk('div', 'vstam', null, brand);
   mk('i', null, null, stam);
   mk('div', 'vdist', '0 m');
-  mk('div', 'vhint', 'Drag to run \u00b7 WASD + Shift');
+  const hint = mk('div', 'vhint', 'Drag to run');
+  mk('span', 'vhint-keys', ' \u00b7 WASD + Shift', hint);
   const mapEl = mk('canvas', 'vmap');
   mapEl.width = 132; mapEl.height = 132;
   const joy = mk('div', 'vjoy');
