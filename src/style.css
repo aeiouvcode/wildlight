@@ -34,3 +34,14 @@ html,body,#root{margin:0;width:100%;height:100%;overflow:hidden;background:#141b
   .vmap{width:120px;height:120px;right:24px;bottom:24px}
   .vhint{left:30px;bottom:28px}
 }
+
+/* The focus ring for the valley canvas: keyboard only, two tones, never seen by a pointer user.
+   Two tones because the scene under the ring runs from near-black forest floor to pale sky, and one
+   colour cannot hold 3:1 against both; the dark band under the pale ring gives it a fixed neighbour. */
+html.kb canvas:focus{outline:3px solid #f7ead4;outline-offset:-3px}
+@supports selector(:has(*)){
+  html.kb canvas:focus{outline:none}
+  .a11y-ring{position:fixed;inset:0;pointer-events:none;z-index:4;display:none;
+    box-shadow:inset 0 0 0 3px #141b12, inset 0 0 0 6px #f7ead4}
+  html.kb body:has(canvas:focus) .a11y-ring{display:block}
+}
